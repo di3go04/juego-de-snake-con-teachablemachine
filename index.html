@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNAKE.AI — Teachable Machine Control</title>
+    <meta name="description" content="Juego de Snake controlado por Inteligencia Artificial usando Teachable Machine y gestos de cámara.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+
+    <!-- Fondo animado de partículas -->
+    <div class="bg-grid"></div>
+
+    <div class="app-wrapper">
+
+        <!-- Header HUD -->
+        <header class="hud-header">
+            <div class="brand">
+                <span class="brand-snake">SNAKE</span><span class="brand-ai">.AI</span>
+            </div>
+            <div class="hud-center">
+                <div class="hud-stat">
+                    <span class="stat-label">SCORE</span>
+                    <span class="stat-value" id="score">000</span>
+                </div>
+                <div class="hud-divider"></div>
+                <div class="hud-stat">
+                    <span class="stat-label">BEST</span>
+                    <span class="stat-value" id="high-score">000</span>
+                </div>
+            </div>
+            <div class="status-cluster">
+                <div class="led-indicator" id="ai-led">
+                    <span class="led red" id="led-dot"></span>
+                    <span class="led-label" id="led-text">IA OFFLINE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Área de Juego Principal -->
+        <main class="game-stage">
+
+            <!-- Canvas del Juego Snake -->
+            <div class="game-frame" id="game-frame">
+                <canvas id="game-canvas" width="400" height="400"></canvas>
+
+                <!-- Overlay de Game Over -->
+                <div id="game-over-overlay" class="overlay hidden">
+                    <p class="over-sub">GAME OVER</p>
+                    <p class="over-score">SCORE: <span id="final-score">0</span></p>
+                    <button id="restart-btn" class="btn-neon">REINTENTAR</button>
+                </div>
+
+                <!-- Overlay de Inicio / Cargando -->
+                <div id="start-overlay" class="overlay">
+                    <p class="over-sub">SNAKE<span style="color:var(--green)">.AI</span></p>
+                    <p class="over-hint">Conecta tu modelo de IA para comenzar</p>
+                    <button id="start-btn" class="btn-neon green">▶ INICIAR IA</button>
+                    <p class="keyboard-hint">También puedes usar las flechas del teclado</p>
+                </div>
+
+                <!-- Overlay de Cargando -->
+                <div id="loading-overlay" class="overlay hidden">
+                    <div class="loader-ring"></div>
+                    <p class="over-hint">Cargando modelo y cámara...</p>
+                </div>
+            </div>
+
+            <!-- Panel de Clases / Probabilidades -->
+            <div class="side-panel glass-panel">
+                <h3 class="panel-title">PREDICCIONES</h3>
+                <div id="label-container" class="label-list">
+                    <p class="idle-hint">Inicia la IA para ver<br>las predicciones en vivo</p>
+                </div>
+
+                <div class="action-display">
+                    <span class="action-label">ACCIÓN</span>
+                    <div id="current-action" class="action-value">—</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Cámara flotante PiP -->
+        <div class="pip-container glass-panel" id="pip-container">
+            <div class="pip-header">
+                <span class="pip-title">📷 CÁMARA</span>
+                <div class="pip-confidence">
+                    <div id="pip-bar" class="pip-bar-fill"></div>
+                </div>
+            </div>
+            <div id="webcam-container" class="webcam-view">
+                <div id="webcam-placeholder" class="cam-placeholder">
+                    <div class="cam-icon">◉</div>
+                    <p>Sin señal</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
